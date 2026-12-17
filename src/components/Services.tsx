@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { method, services } from "@/data/site";
+import { services } from "@/data/site";
 
 // "Cómo ayudo": recibe la línea que sale del cerebro y la reparte en tres ramas.
 // En celular es una sola línea al margen con una curva hacia cada servicio.
@@ -44,30 +43,6 @@ export function Services() {
             </li>
           ))}
         </ul>
-
-        <div className="method">
-          <figure className="method-figure">
-            <Image
-              src="/assets/flor-morada.jpg"
-              alt="Flor morada en primer plano"
-              fill
-              sizes="(min-width: 1024px) 34vw, 100vw"
-            />
-          </figure>
-          <div>
-            <h3 className="method-title">
-              El <em>método</em>
-            </h3>
-            <dl>
-              {method.map((m) => (
-                <div key={m.title}>
-                  <dt>{m.title}</dt>
-                  <dd>{m.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
       </div>
     </section>
   );

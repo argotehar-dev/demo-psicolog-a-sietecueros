@@ -26,10 +26,10 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const rad = (d: number) => (d * Math.PI) / 180;
 
 // Reparto del scroll en el poema (0 a 1).
-const POEM = { light: [0.02, 0.5], hands: [0.02, 0.56], swap: 0.595, gather: 0.17, letters: [0.87, 0.95], feather: [0.84, 0.94], art: [0.8, 1] } as const;
+const POEM = { light: [0.02, 0.44], hands: [0.02, 0.46], swap: 0.52, gather: 0.2, letters: [0.84, 0.94], feather: [0.8, 0.92], art: [0.76, 1] } as const;
 // Escena del cerebro: primero dibuja la pluma, luego sigue como estaba.
-const PIN_DRAW = 1.2;
-const PIN_SCENE = 2;
+const PIN_DRAW = 0.72;
+const PIN_SCENE = 1.2;
 const DRAW_SHARE = PIN_DRAW / (PIN_DRAW + PIN_SCENE);
 
 type Letter = {
@@ -66,7 +66,7 @@ export function Journey() {
         const poem = document.querySelector<HTMLElement>(".poem")!;
         const stage = poem.querySelector<HTMLElement>(".poem-stage")!;
         const text = poem.querySelector<HTMLElement>(".poem-text")!;
-        const art = poem.querySelector<HTMLElement>(".poem-art")!;
+        const art = [...poem.querySelectorAll<HTMLElement>(".poem-art, .poem-hands")];
         const words = [...poem.querySelectorAll<HTMLElement>("[data-word]")];
         const hands = [...poem.querySelectorAll<HTMLElement>("[data-hand]")];
         const layers = [...poem.querySelectorAll<HTMLElement>("[data-layer]")];
@@ -345,13 +345,13 @@ export function Journey() {
           const vh = stage.clientHeight;
           light(clamp((u - POEM.light[0]) / (POEM.light[1] - POEM.light[0])));
           const come = span(u, POEM.hands[0], POEM.hands[1]);
-          const part = span(u, 0.64, 0.92);
+          const part = span(u, 0.56, 0.86);
           hands.forEach((hand) => {
             const dir = hand.dataset.hand === "top" ? -1 : 1;
             gsap.set(hand, { y: dir * (lerp(0.15, 0, come) + part * 0.2) * vh, rotate: dir * part * 4 });
           });
           layers.forEach((layer) => gsap.set(layer, { y: (u - 0.5) * -70 * Number(layer.dataset.layer) }));
-          art.style.opacity = (1 - span(u, POEM.art[0], POEM.art[1])).toFixed(3);
+          art.forEach((el) => (el.style.opacity = (1 - span(u, POEM.art[0], POEM.art[1])).toFixed(3)));
           renderLetters(u);
         };
 
@@ -417,7 +417,7 @@ export function Journey() {
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: "+=270%",
+            end: "+=162%",
             pin: true,
             scrub: 0.4,
             anticipatePin: 1,
@@ -468,7 +468,7 @@ export function Journey() {
           stage.removeEventListener("pointermove", onStageMove);
           overlay?.remove();
           text.style.removeProperty("visibility");
-          art.style.removeProperty("opacity");
+          art.forEach((el) => el.style.removeProperty("opacity"));
           words.forEach((w) => w.style.removeProperty("--lit"));
           lines.forEach((l) => l.removeAttribute("style"));
           gsap.set([...hands, ...layers, ...stage.querySelectorAll("[data-depth], [data-petal]")], { clearProps: "transform,rotate" });

@@ -15,8 +15,7 @@ Ninguna es de Unsplash+. Las tres primeras, a 1400 px de ancho, sin otras edicio
 - Origen: https://unsplash.com/photos/FsJXNFTi90g
 - Autor: Gildo de Campos Correa
 - Licencia: Unsplash, https://unsplash.com/license
-- Uso: sección de método. La especie no está confirmada: en el sitio se describe solo como
-  "flor morada", no como sietecueros.
+- Uso: ninguno desde que se quitó el bloque "El método" de "Cómo ayudo" (el archivo se conserva).
 
 ## manos-taza.jpg
 - Origen: https://unsplash.com/photos/LNXU7dmMqBE
@@ -105,7 +104,9 @@ Ninguna es de Unsplash+. Las tres primeras, a 1400 px de ancho, sin otras edicio
 - Hechos para esta demo el 17 de diciembre de 2026 y generados por código, sin fotos ni recursos de terceros:
   papel rasgado avena, manchas de acuarela ciruela y salvia, puntos de luz, pétalos de sietecueros, rama de
   sietecueros en línea, manos en grabado (`src/components/collage/Hand.tsx`), pluma en grabado
-  (`src/components/collage/Feather.tsx`) y arco de acuarela del hero.
+  (`src/components/collage/Feather.tsx`), arco de acuarela del hero y, para "El proceso", las cuatro
+  ilustraciones de línea (mensaje, dos sillones, camino con brotes y flor) en
+  `src/components/collage/Illustrations.tsx` y la rama horizontal en `processBranch.ts`.
 - La imagen de referencia que se compartió para la composición (papel rasgado, manos arriba y abajo, poema en
   columna) fue solo inspiración: no se copió su arte, sus colores ni su texto.
 

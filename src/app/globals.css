@@ -404,7 +404,6 @@ p {
   margin: auto;
 }
 
-.method-figure img,
 .portrait-image img {
   object-fit: cover;
 }
@@ -475,12 +474,13 @@ p {
 /* 2. Empatía, como poema: una columna centrada sobre un collage propio. */
 .poem {
   position: relative;
+  overflow-x: clip;
 }
 
 .poem-stage {
   /* hh: alto de cada mano; tip: dónde terminan sus dedos, medido desde el borde. */
-  --hh: clamp(20rem, 58svh, 38rem);
-  --tip: clamp(7.5rem, 22svh, 14rem);
+  --hh: clamp(15rem, 30svh, 25rem);
+  --tip: clamp(7.25rem, 22svh, 13.5rem);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -500,6 +500,15 @@ p {
   pointer-events: none;
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
   --hand-fill: #efe3d3;
+}
+
+/* Las manos van aparte para que la máscara de arriba y abajo no las difumine. */
+.poem-hands {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .collage-defs {
@@ -544,14 +553,14 @@ p {
 }
 
 .poem-hand-top .layer-i svg {
-  top: calc(var(--tip) - var(--hh) * 0.93);
+  top: calc(var(--tip) - var(--hh) * 0.93 + 1.3rem);
   margin-left: 6vw;
   rotate: -10deg;
   transform-origin: 50% 0;
 }
 
 .poem-hand-bottom .layer-i svg {
-  bottom: calc(var(--tip) - var(--hh) * 0.93);
+  bottom: calc(var(--tip) - var(--hh) * 0.93 + 1.3rem);
   margin-left: -9vw;
   rotate: 172deg;
   transform-origin: 50% 50%;
@@ -581,7 +590,7 @@ p {
 
 .poem-text {
   position: relative;
-  width: min(100%, 36rem);
+  width: min(100%, 44rem, 62vw);
   text-align: center;
   text-shadow:
     0 0 0.5em #f2e7d9,
@@ -598,23 +607,23 @@ p {
 }
 
 .pain-lead {
-  font-size: clamp(1.7rem, min(3.1vw, 4.7svh), 3rem);
+  font-size: clamp(1.9rem, min(3.4vw, 5.1svh), 3.3rem);
   line-height: 1.14;
 }
 
 .poem li {
-  margin-top: 0.9rem;
-  font: italic 350 clamp(1.1rem, min(1.9vw, 3svh), 1.65rem) / 1.35 var(--serif);
+  margin-top: 0.7rem;
+  font: italic 400 clamp(1.3rem, min(2.1vw, 3.5svh), 1.95rem) / 1.32 var(--serif);
 }
 
 .poem ul {
-  margin-top: 1.6rem;
+  margin-top: 1.2rem;
 }
 
 .pain-close {
   --to: var(--accent);
-  margin-top: 1.7rem;
-  font: 350 clamp(1.2rem, min(2.2vw, 3.4svh), 1.8rem) / 1.3 var(--serif);
+  margin-top: 1.3rem;
+  font: 400 clamp(1.4rem, min(2.4vw, 3.8svh), 2.1rem) / 1.28 var(--serif);
 }
 
 /* Letras sueltas que forman la pluma (las crea Journey.tsx). */
@@ -731,7 +740,7 @@ p {
   }
 
   .poem-stage {
-    --hh: clamp(14rem, 34svh, 22rem);
+    --hh: clamp(11rem, 25svh, 17rem);
     --tip: clamp(5.5rem, 14svh, 8rem);
   }
 
@@ -742,18 +751,18 @@ p {
 
   /* Los pétalos van a los bordes: nunca detrás de una línea del poema. */
   .poem-art .petal:nth-of-type(1) {
-    top: 30%;
-    left: 1%;
+    top: 31% !important;
+    left: 0.5% !important;
   }
 
   .poem-art .petal:nth-of-type(2) {
-    top: 21%;
-    left: 91%;
+    top: 21% !important;
+    left: 92% !important;
   }
 
   .poem-art .petal:nth-of-type(3) {
-    top: 62%;
-    left: 90%;
+    top: 63% !important;
+    left: 91% !important;
   }
 
   .poem-hand .layer-i svg {
@@ -769,11 +778,15 @@ p {
   }
 
   .poem li {
-    font-size: clamp(1.15rem, 5vw, 1.4rem);
+    font-size: clamp(1.3rem, 5.8vw, 1.65rem);
   }
 
   .pain-lead {
-    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
+  }
+
+  .pain-close {
+    font-size: clamp(1.4rem, 6.2vw, 1.8rem);
   }
 }
 
@@ -1037,37 +1050,6 @@ p {
   color: var(--ink-soft);
 }
 
-.method {
-  display: grid;
-  gap: 3rem;
-  margin-top: var(--space);
-}
-
-.method-figure {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.method-title {
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
-}
-
-.method dl > div {
-  margin-top: 2.5rem;
-}
-
-.method dt {
-  font: italic 400 1.45rem/1.25 var(--serif);
-}
-
-.method dd {
-  margin-top: 0.5rem;
-  max-width: 30rem;
-  color: var(--ink-soft);
-}
-
 /* Cortina: sube sobre "Cómo ayudo". */
 .curtain {
   position: relative;
@@ -1251,26 +1233,407 @@ p {
   }
 }
 
-/* 4. Proceso */
-.steps-wrap {
+/* 4. Proceso. Por defecto, sin JS o con movimiento reducido: rama vertical con los cuatro pasos a la vista. */
+.process {
+  --wash: #d9dfcb;
+}
+
+.process-stage {
+  --mix: 0;
+  --stage-bg: color-mix(in srgb, var(--wash) calc(var(--mix) * 100%), var(--paper));
+  background: var(--stage-bg);
+}
+
+.process-head {
+  max-width: 44rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.process-head h2 {
+  margin-top: 0.75rem;
+}
+
+.process-track,
+.process-view {
   position: relative;
 }
 
-.stem {
+.steps {
+  position: relative;
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 5.5rem);
+  max-width: 62rem;
+  padding-left: 3.25rem;
+}
+
+.rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.1rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.step-node {
+  position: absolute;
+  top: 0;
+  left: -3.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--stage-bg);
+}
+
+.sprig {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.sprig path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sprig .sg {
+  fill: rgb(85 97 76 / 0.25);
+  stroke: var(--sage-deep);
+}
+
+.sprig .acc {
+  fill: rgb(122 46 92 / 0.28);
+}
+
+.step-word {
+  order: -1;
+  font: italic 400 clamp(1.5rem, 5vw, 1.9rem) / 1.1 var(--serif);
+  color: var(--accent);
+}
+
+.step-word em {
+  color: inherit;
+}
+
+.step-number {
+  color: var(--accent);
+  font: 300 4.5rem / 0.9 var(--serif);
+}
+
+.step-time {
+  margin-top: 0.5rem;
+  color: var(--sage);
+  font: italic 400 1.2rem var(--serif);
+}
+
+.step h3 {
+  margin-block: 0.3rem 0.7rem;
+}
+
+.step-text {
+  max-width: 28rem;
+  color: var(--ink-soft);
+}
+
+.step-art {
+  width: min(100%, 13rem);
+}
+
+/* Dibujos de línea fina. */
+.ill {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ill path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ill .acc {
+  stroke: var(--accent);
+}
+
+.ill .sg {
+  stroke: var(--sage);
+}
+
+.ill .soft {
+  stroke: var(--ink-soft);
+  stroke-width: 1.1;
+  stroke-opacity: 0.7;
+}
+
+.ill .wash {
+  fill: var(--accent-soft);
+  stroke: none;
+  opacity: calc(var(--w, 1) * 0.6);
+}
+
+.ill path.road-edge {
+  stroke-width: 22;
+  stroke-linecap: butt;
+}
+
+.ill path.road-fill {
+  stroke: var(--accent-soft);
+  stroke-width: 20.5;
+  stroke-linecap: butt;
+}
+
+.ill .mask {
+  fill: var(--stage-bg);
+  stroke: none;
+}
+
+.ill .dot {
+  fill: var(--accent);
+}
+
+.process-zone,
+.process-foot,
+.branch {
   display: none;
 }
 
-.steps li {
-  max-width: 26rem;
-  padding-block: 2rem;
+/* Rama horizontal (solo con la escena fija). */
+.branch-line {
+  fill: none;
+  stroke: var(--accent-deep);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
-.steps h3 {
-  margin-block: 0.4rem 0.8rem;
+.leaf {
+  fill: rgb(85 97 76 / 0.3);
+  stroke: var(--sage-deep);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
 }
 
-.steps li > p:last-child {
+.vein {
+  fill: none;
+  stroke: var(--sage-deep);
+  stroke-opacity: 0.7;
+  stroke-width: 0.9;
+}
+
+.stalk {
+  fill: none;
+  stroke: var(--accent-deep);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.bud {
+  fill: rgb(122 46 92 / 0.5);
+  stroke: var(--accent-deep);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.bloom-petal {
+  fill: rgb(122 46 92 / 0.3);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.bloom-eye {
+  fill: var(--paper);
+  stroke: var(--accent-deep);
+  stroke-width: 1.4;
+}
+
+.process[data-scene] {
+  padding: 0;
+}
+
+.process[data-scene] .process-stage {
+  --zone: clamp(8.5rem, 21svh, 13.5rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 3.5rem 3.5rem;
+}
+
+.process[data-scene] .process-head {
+  max-width: none;
+  margin: 0;
+  padding: clamp(1.25rem, 3.6svh, 2.5rem) var(--gutter) 0;
+}
+
+.process[data-scene] .process-head h2 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.7rem, min(2.8vw, 4.6svh), 2.7rem);
+}
+
+.process[data-scene] .process-view {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.process[data-scene] .process-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 400%;
+  will-change: transform;
+}
+
+.process[data-scene] .rail,
+.process[data-scene] .step-node {
+  display: none;
+}
+
+.process[data-scene] .steps {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  max-width: none;
+  gap: 0;
+  padding: 0;
+}
+
+.process[data-scene] .step {
+  display: grid;
+  flex: 0 0 25%;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+  grid-template-rows: minmax(0, 1fr) var(--zone);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 6rem);
+  padding: 0 var(--gutter);
+}
+
+.process[data-scene] .step-copy {
+  grid-area: 1 / 1;
+}
+
+.process[data-scene] .step-art {
+  grid-area: 1 / 2;
+  justify-self: center;
+  width: min(100%, 46svh, 28rem);
+}
+
+.process[data-scene] .step-word {
+  order: 0;
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: calc(var(--zone) * 0.44 + 0.9rem);
+  font-size: clamp(1.45rem, min(2.1vw, 3.6svh), 2.1rem);
+  white-space: nowrap;
+}
+
+.process[data-scene] .step-number {
+  font-size: clamp(4.5rem, 13svh, 10rem);
+}
+
+.process[data-scene] .step-time {
+  margin-top: 0.4rem;
+  font-size: clamp(1.05rem, 2.4svh, 1.3rem);
+}
+
+.process[data-scene] .step h3 {
+  font-size: clamp(1.7rem, min(2.7vw, 4.4svh), 3.1rem);
+  margin-block: 0.2rem 0.6rem;
+}
+
+.process[data-scene] .step-text {
+  max-width: 30rem;
+  font-size: clamp(1rem, min(1.3vw, 2.5svh), 1.4rem);
+  line-height: 1.55;
+}
+
+.process[data-scene] .process-zone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--zone);
+  pointer-events: none;
+}
+
+.process[data-scene] .branch {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.process[data-scene] .ill path:not(.wash):not(.mask) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--d, 1);
+}
+
+.process[data-scene] .ill .wash {
+  opacity: calc(var(--w, 0) * 0.6);
+}
+
+.process[data-scene] .process-foot {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.5rem var(--gutter) clamp(1rem, 3.2svh, 2rem);
+}
+
+.process-bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+
+.process-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.process-count {
   color: var(--ink-soft);
+  font: italic 400 1.6rem / 1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 760px) {
+  .process:not([data-scene]) .step {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr);
+    column-gap: 4rem;
+    align-items: center;
+  }
+
+  .process:not([data-scene]) .step-word {
+    grid-column: 1 / -1;
+  }
+
+  .process:not([data-scene]) .step-art {
+    width: min(100%, 17rem);
+  }
 }
 
 /* 5. Profesional */
@@ -1864,106 +2227,6 @@ fieldset {
 
   .service-list li:not(:last-child)::after {
     content: none;
-  }
-
-  .method {
-    grid-template-columns: 0.8fr 1fr;
-    gap: 10vw;
-    align-items: center;
-  }
-
-  /* Proceso compacto: tres pasos caben en 1366x768 y la línea une los cuatro. */
-  .process {
-    scroll-margin-top: calc(2rem - var(--space));
-  }
-
-  .process .section-head {
-    max-width: none;
-    margin-bottom: 2rem;
-  }
-
-  .stem {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: calc(50% - 3rem);
-    width: 6rem;
-    height: 100%;
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 1.5px;
-  }
-
-  .stem-draw {
-    stroke: var(--accent);
-  }
-
-  .steps {
-    display: grid;
-    grid-auto-rows: 1fr;
-  }
-
-  .steps li {
-    position: relative;
-    width: calc(50% - 3.5rem);
-    max-width: none;
-    align-self: stretch;
-    align-content: center;
-    padding-block: 0.5rem;
-  }
-
-  .steps li > p:last-child {
-    max-width: 28rem;
-  }
-
-  .steps li:nth-child(odd) {
-    text-align: right;
-  }
-
-  .steps li:nth-child(odd) > p:last-child {
-    margin-left: auto;
-  }
-
-  .steps li:nth-child(even) {
-    margin-left: auto;
-  }
-
-  /* Nodo de cada paso sobre la línea, con su trazo hasta el texto. */
-  .steps li::before,
-  .steps li::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-  }
-
-  .steps li::before {
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-top: -0.4rem;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .steps li::after {
-    width: 2.5rem;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  .steps li:nth-child(odd)::before {
-    right: -3.9rem;
-  }
-
-  .steps li:nth-child(odd)::after {
-    right: -3.5rem;
-  }
-
-  .steps li:nth-child(even)::before {
-    left: -3.9rem;
-  }
-
-  .steps li:nth-child(even)::after {
-    left: -3.5rem;
   }
 
   .about {

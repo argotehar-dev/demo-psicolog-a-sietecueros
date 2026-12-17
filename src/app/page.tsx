@@ -9,9 +9,10 @@ import { Journey } from "@/components/Journey";
 import { Inside } from "@/components/Inside";
 import { Motion } from "@/components/Motion";
 import { Phrases } from "@/components/Phrases";
+import { Process } from "@/components/Process";
 import { Poem } from "@/components/Poem";
 import { Services } from "@/components/Services";
-import { process, professionalPhoto, site } from "@/data/site";
+import { professionalPhoto, site } from "@/data/site";
 
 export default function Home() {
   return (
@@ -32,41 +33,7 @@ export default function Home() {
         <Curtain />
 
         {/* 4. Proceso (en lugar de testimonios) */}
-        <section className="section process" id="proceso" aria-labelledby="process-title">
-          <div className="section-head">
-            <p className="eyebrow">El proceso</p>
-            <h2 id="process-title">
-              Qué pasa <em>desde que escribes</em>
-            </h2>
-          </div>
-          <div className="steps-wrap" data-steps>
-            {/* Pasa por 125, 375, 625 y 875: el centro de cada una de las cuatro filas. */}
-            {["stem", "stem stem-draw"].map((name) => (
-              <svg
-                key={name}
-                className={name}
-                viewBox="0 0 100 1000"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                data-stem={name !== "stem" || undefined}
-              >
-                <path
-                  d="M50 125 C 68 190, 68 310, 50 375 S 32 560, 50 625 S 68 810, 50 875"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            ))}
-            <ol className="steps">
-              {process.map((p) => (
-                <li key={p.step}>
-                  <p className="step-time">{p.time}</p>
-                  <h3>{p.step}</h3>
-                  <p>{p.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <Process />
 
         {/* 5. Profesional */}
         <section className="section about" id="elisa" aria-labelledby="about-title">

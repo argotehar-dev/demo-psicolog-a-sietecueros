@@ -112,39 +112,28 @@ export const phrases = [
   ],
 ];
 
-export const method = [
-  {
-    title: "Escuchar antes de proponer",
-    text: "Las primeras sesiones sirven para entender tu historia y lo que te trae, a tu ritmo.",
-  },
-  {
-    title: "Objetivos que se conversan",
-    text: "Se definen entre las dos partes y se revisan. Puedes cambiar de rumbo cuando lo necesites.",
-  },
-  {
-    title: "Herramientas para la semana",
-    text: "Trabajo desde la terapia cognitivo-conductual y la de aceptación y compromiso, con ejercicios sencillos entre sesiones.",
-  },
-];
-
 export const process = [
   {
     step: "Primer contacto",
+    word: "Escribes",
     time: "Antes de la cita",
     text: "Eliges modalidad y horario. No te pedimos contar el motivo de consulta para agendar.",
   },
   {
     step: "Primera sesión",
+    word: "Nos conocemos",
     time: "50 minutos",
     text: "Nos conocemos. Te explico cómo trabajo, qué queda en privado y cuáles son los límites de esa reserva.",
   },
   {
     step: "Plan de trabajo",
+    word: "Trazamos",
     time: "Primeras semanas",
     text: "Acordamos qué quieres revisar, cada cuánto vernos y cómo saber si el espacio te está sirviendo.",
   },
   {
     step: "Seguimiento y cierre",
+    word: "Revisas lo avanzado",
     time: "Cuando corresponda",
     text: "Revisamos el camino. El cierre se habla con tiempo, y si conviene otro tipo de atención, te oriento.",
   },

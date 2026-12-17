@@ -235,6 +235,7 @@ function Sheet({ rim, sheet, w, h }: { rim: string; sheet: string; w: number; h:
 // Capas del poema. En celular solo se ven la variante alta y menos piezas.
 export function PoemCollage() {
   return (
+    <>
     <div className="poem-art" aria-hidden="true">
       <div className="layer" data-layer="0.6">
         <div className="layer-i" data-depth="10">
@@ -274,6 +275,9 @@ export function PoemCollage() {
 
       <Petals list={poemPetals} />
 
+    </div>
+
+    <div className="poem-hands" aria-hidden="true">
       <div className="layer poem-hand poem-hand-top" data-hand="top">
         <div className="layer-i" data-depth="-14">
           <Hand />
@@ -285,6 +289,7 @@ export function PoemCollage() {
         </div>
       </div>
     </div>
+  </>
   );
 }
 
