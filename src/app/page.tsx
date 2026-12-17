@@ -2,49 +2,28 @@ import Image from "next/image";
 import { Agenda } from "@/components/Agenda";
 import { Footer, Header } from "@/components/Chrome";
 import { Curtain } from "@/components/Curtain";
+import { CollageDefs } from "@/components/collage/Collage";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
+import { Journey } from "@/components/Journey";
 import { Inside } from "@/components/Inside";
 import { Motion } from "@/components/Motion";
 import { Phrases } from "@/components/Phrases";
+import { Poem } from "@/components/Poem";
 import { Services } from "@/components/Services";
-import { pain, process, professionalPhoto, site } from "@/data/site";
-
-function Words({ text }: { text: string }) {
-  return text.split(" ").map((word, i) => (
-    <span key={i}>
-      <span data-word>{word}</span>{" "}
-    </span>
-  ));
-}
+import { process, professionalPhoto, site } from "@/data/site";
 
 export default function Home() {
   return (
     <>
+      <CollageDefs />
       <Header />
       <main>
         {/* 1. Hero */}
         <Hero />
 
-        {/* 2. Dolor y empatía */}
-        <section className="section pain" aria-labelledby="pain-title">
-          <p className="eyebrow">A veces se ve así</p>
-          <div data-words>
-            <h2 id="pain-title" className="pain-lead">
-              <Words text={pain.lead} />
-            </h2>
-            <ul>
-              {pain.lines.map((line) => (
-                <li key={line}>
-                  <Words text={line} />
-                </li>
-              ))}
-            </ul>
-            <p className="pain-close">
-              <Words text={pain.close} />
-            </p>
-          </div>
-        </section>
+        {/* 2. Dolor y empatía, como poema */}
+        <Poem />
 
         <Inside />
 
@@ -161,6 +140,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <Journey />
       <Motion />
     </>
   );

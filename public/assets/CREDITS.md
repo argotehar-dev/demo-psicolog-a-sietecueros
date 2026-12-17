@@ -101,6 +101,14 @@ Ninguna es de Unsplash+. Las tres primeras, a 1400 px de ancho, sin otras edicio
   no plants, no text, no logos, no watermark. Full figure and the whole armchair visible including all chair
   legs and both feet, centered, with clear empty margin on every side, nothing cropped."
 
+## Collage del poema, pluma y hero (SVG propios)
+- Hechos para esta demo el 17 de diciembre de 2026 y generados por código, sin fotos ni recursos de terceros:
+  papel rasgado avena, manchas de acuarela ciruela y salvia, puntos de luz, pétalos de sietecueros, rama de
+  sietecueros en línea, manos en grabado (`src/components/collage/Hand.tsx`), pluma en grabado
+  (`src/components/collage/Feather.tsx`) y arco de acuarela del hero.
+- La imagen de referencia que se compartió para la composición (papel rasgado, manos arriba y abajo, poema en
+  columna) fue solo inspiración: no se copió su arte, sus colores ni su texto.
+
 ## Otros
 - `src/app/icon.svg` y los dibujos en línea (flor y tallo): hechos para esta demo.
 - Tipografías: Newsreader y Karla (SIL Open Font License), servidas con `next/font`.

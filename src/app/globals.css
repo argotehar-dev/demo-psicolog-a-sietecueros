@@ -275,17 +275,67 @@ p {
 
 .hero-lines {
   position: absolute;
-  z-index: -1;
-  top: calc(55% - 1200px);
-  left: calc(50% - 1200px);
-  width: 2400px;
-  height: 2400px;
+  z-index: -2;
+  top: calc(55% - 700px);
+  left: calc(50% - 700px);
+  width: 1400px;
+  height: 1400px;
   fill: none;
   stroke: var(--ink);
   stroke-width: 1px;
-  stroke-opacity: 0.11;
+  stroke-opacity: 0.12;
   pointer-events: none;
-  mask-image: radial-gradient(circle, #000 8%, transparent 36%);
+  mask-image: radial-gradient(circle, #000 14%, transparent 62%);
+}
+
+/* Acuarela en arco, ciruela y salvia, detrás de la figura. */
+.hero-wash {
+  position: absolute;
+  z-index: -1;
+  inset: -3% -9% 0;
+  width: 118%;
+  height: 103%;
+  pointer-events: none;
+}
+
+.hero-branch {
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  right: -14%;
+  width: 70%;
+  color: var(--accent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero-branch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  rotate: 8deg;
+}
+
+.hero-dotring {
+  position: absolute;
+  bottom: 3cqh;
+  left: 50%;
+  width: min(98cqw, 84cqh);
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 9;
+  stroke-opacity: 0.7;
+  pointer-events: none;
+}
+
+.hero-petal {
+  z-index: 0;
 }
 
 .hero-ring {
@@ -328,8 +378,8 @@ p {
 /* Sello propio: el texto gira despacio y la flor se queda quieta. */
 .seal {
   position: absolute;
-  bottom: 6cqh;
-  left: -6cqw;
+  bottom: 2cqh;
+  left: -12cqw;
   width: clamp(5.75rem, 24cqw, 8.5rem);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -374,8 +424,8 @@ p {
     animation: draw 1.15s cubic-bezier(0.6, 0, 0.2, 1) both;
   }
 
-  .hero-cutout img {
-    animation: appear 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .hero-dotring {
+    animation: spin 160s linear infinite;
   }
 
   .seal-text {
@@ -392,13 +442,6 @@ p {
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
   }
 }
 
@@ -429,36 +472,309 @@ p {
   color: var(--ink-soft);
 }
 
-/* 2. Empatía */
-.pain > [data-words] {
-  max-width: 62rem;
-  margin: 2rem auto 0;
+/* 2. Empatía, como poema: una columna centrada sobre un collage propio. */
+.poem {
+  position: relative;
 }
 
-.pain .eyebrow {
-  max-width: 62rem;
-  margin-inline: auto;
+.poem-stage {
+  /* hh: alto de cada mano; tip: dónde terminan sus dedos, medido desde el borde. */
+  --hh: clamp(20rem, 58svh, 38rem);
+  --tip: clamp(7.5rem, 22svh, 14rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  margin-top: calc(var(--space) / 3);
+  padding: calc(var(--tip) + 1.25rem) var(--gutter);
+  overflow: clip;
+}
+
+.poem-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  --hand-fill: #efe3d3;
+}
+
+.collage-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.layer,
+.layer-i {
+  position: absolute;
+  inset: 0;
+}
+
+.art-wide,
+.art-tall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.art-tall {
+  display: none;
+}
+
+.layer-sheet svg {
+  filter: drop-shadow(0 10px 22px rgb(46 33 39 / 0.2));
+}
+
+.lights circle {
+  fill: #fff3dc;
+}
+
+.poem-hand .layer-i svg {
+  position: absolute;
+  left: calc(50% - var(--hh) * 0.27);
+  width: calc(var(--hh) * 260 / 480);
+  height: var(--hh);
+  overflow: visible;
+  --hand-fill: #ead9c5;
+}
+
+.poem-hand-top .layer-i svg {
+  top: calc(var(--tip) - var(--hh) * 0.93);
+  margin-left: 6vw;
+  rotate: -10deg;
+  transform-origin: 50% 0;
+}
+
+.poem-hand-bottom .layer-i svg {
+  bottom: calc(var(--tip) - var(--hh) * 0.93);
+  margin-left: -9vw;
+  rotate: 172deg;
+  transform-origin: 50% 50%;
+}
+
+.petal {
+  position: absolute;
+  z-index: 1;
+  width: var(--size);
+  aspect-ratio: 40 / 52;
+  pointer-events: none;
+}
+
+.petal i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--spin));
+}
+
+.petal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 4px rgb(46 33 39 / 0.25));
+}
+
+.poem-text {
+  position: relative;
+  width: min(100%, 36rem);
+  text-align: center;
+  text-shadow:
+    0 0 0.5em #f2e7d9,
+    0 0 1.1em #f2e7d9;
+}
+
+.poem-text .eyebrow {
+  margin-bottom: 1rem;
+}
+
+/* Cada palabra va de gris oscuro (legible) a tinta. Sin JS, todas en tinta. */
+.poem [data-word] {
+  color: color-mix(in srgb, var(--to, var(--ink)) calc(var(--lit, 1) * 100%), var(--ink-soft));
 }
 
 .pain-lead {
-  font-size: clamp(2.3rem, 5vw, 4.25rem);
-  line-height: 1.12;
+  font-size: clamp(1.7rem, min(3.1vw, 4.7svh), 3rem);
+  line-height: 1.14;
 }
 
-.pain li {
-  margin-top: 2.5rem;
-  max-width: 40rem;
-  font: italic 350 clamp(1.45rem, 2.6vw, 2.1rem) / 1.35 var(--serif);
+.poem li {
+  margin-top: 0.9rem;
+  font: italic 350 clamp(1.1rem, min(1.9vw, 3svh), 1.65rem) / 1.35 var(--serif);
 }
 
-.pain li:nth-child(2) {
-  margin-left: auto;
+.poem ul {
+  margin-top: 1.6rem;
 }
 
 .pain-close {
-  margin-top: 4rem;
-  font: 350 clamp(1.6rem, 3vw, 2.4rem) / 1.3 var(--serif);
+  --to: var(--accent);
+  margin-top: 1.7rem;
+  font: 350 clamp(1.2rem, min(2.2vw, 3.4svh), 1.8rem) / 1.3 var(--serif);
+}
+
+/* Letras sueltas que forman la pluma (las crea Journey.tsx). */
+.poem-letters {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.poem-letter {
+  position: absolute;
+  white-space: pre;
+  color: var(--ink);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.poem-letter[data-accent] {
   color: var(--accent);
+}
+
+/* Escena fija (escritorio con mouse). */
+.poem[data-scene] .poem-stage {
+  height: 100svh;
+  min-height: 0;
+  margin-top: 0;
+}
+
+.poem[data-scene] .feather-inline {
+  display: none;
+}
+
+/* La pluma sola: adorno quieto en celular y con movimiento reducido. */
+.feather-inline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  height: 13rem;
+  margin-block: -1rem -2.5rem;
+}
+
+.feather-inline svg {
+  width: auto;
+  height: 100%;
+  rotate: 14deg;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(2px 5px 6px rgb(46 33 39 / 0.18));
+}
+
+/* La pluma que baja con el scroll: la mueve Journey.tsx. */
+.feather-fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  width: 170px;
+  height: 460px;
+  visibility: hidden;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.feather-fly svg {
+  display: block;
+  filter: drop-shadow(2px 6px 8px rgb(46 33 39 / 0.2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal i {
+    animation: float var(--time) ease-in-out var(--delay) infinite;
+  }
+
+  .lights {
+    animation: twinkle 6s ease-in-out infinite;
+  }
+
+  .lights + .lights {
+    animation-duration: 8s;
+    animation-delay: -3s;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(var(--spin));
+  }
+  50% {
+    transform: translate(var(--drift), 2.6rem) rotate(calc(var(--spin) * -0.8));
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .art-wide {
+    display: none;
+  }
+
+  .art-tall {
+    display: block;
+  }
+
+  .poem-stage {
+    --hh: clamp(14rem, 34svh, 22rem);
+    --tip: clamp(5.5rem, 14svh, 8rem);
+  }
+
+  .poem-art [data-extra],
+  .hero-art [data-extra] {
+    display: none;
+  }
+
+  /* Los pétalos van a los bordes: nunca detrás de una línea del poema. */
+  .poem-art .petal:nth-of-type(1) {
+    top: 30%;
+    left: 1%;
+  }
+
+  .poem-art .petal:nth-of-type(2) {
+    top: 21%;
+    left: 91%;
+  }
+
+  .poem-art .petal:nth-of-type(3) {
+    top: 62%;
+    left: 90%;
+  }
+
+  .poem-hand .layer-i svg {
+    left: calc(50% - var(--hh) * 0.27);
+  }
+
+  .poem-hand-top .layer-i svg {
+    margin-left: 14vw;
+  }
+
+  .poem-hand-bottom .layer-i svg {
+    margin-left: -18vw;
+  }
+
+  .poem li {
+    font-size: clamp(1.15rem, 5vw, 1.4rem);
+  }
+
+  .pain-lead {
+    font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+  }
 }
 
 /* Lo que pasa por dentro. Por defecto: todo visible y estático, en vertical. */
@@ -1480,7 +1796,7 @@ fieldset {
   }
 
   .seal {
-    left: -9cqw;
+    left: -23cqw;
   }
 
   .inside-parts {

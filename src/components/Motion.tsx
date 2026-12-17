@@ -30,7 +30,7 @@ export function Motion() {
         const heroSection = document.querySelector<HTMLElement>(".hero");
         let follow: ((event: PointerEvent) => void) | undefined;
         if (mouse && heroSection) {
-          const layers = gsap.utils.toArray<HTMLElement>("[data-depth]").map((layer) => ({
+          const layers = gsap.utils.toArray<HTMLElement>("[data-depth]", heroSection).map((layer) => ({
             depth: Number(layer.dataset.depth),
             x: gsap.quickTo(layer, "x", { duration: 0.8, ease: "power3" }),
             y: gsap.quickTo(layer, "y", { duration: 0.8, ease: "power3" }),
@@ -53,17 +53,7 @@ export function Motion() {
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
-        // 2. Empatía: las palabras se iluminan con el scroll.
-        gsap.fromTo(
-          "[data-word]",
-          { opacity: 0.16 },
-          {
-            opacity: 1,
-            ease: "none",
-            stagger: 0.1,
-            scrollTrigger: { trigger: "[data-words]", start: "top 78%", end: "bottom 55%", scrub: 0.6 },
-          },
-        );
+        // 2. Empatía y cerebro: ver Journey.tsx.
 
         // 3. Servicios: la línea baja y se abre en tres ramas (solo desktop).
         if (desktop) {

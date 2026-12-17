@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { hero, professionalPhoto, site } from "@/data/site";
 import { Flower } from "./Chrome";
+import { Branch, HeroWash, Petals, heroPetals } from "./collage/Collage";
+import { HeroRings } from "./HeroRings";
 import { HeroCta } from "./HeroCta";
-
-// Radios de las líneas concéntricas del fondo.
-const lines = Array.from({ length: 20 }, (_, i) => 90 + i * 58);
 
 export function Hero() {
   return (
@@ -27,10 +26,17 @@ export function Hero() {
 
       <div className="hero-art">
         {/* data-depth: cuánto se mueve cada capa con el cursor (ver Motion.tsx). */}
-        <svg className="hero-lines" viewBox="0 0 2400 2400" aria-hidden="true" data-depth="-22">
-          {lines.map((r) => (
-            <circle key={r} cx="1200" cy="1200" r={r} vectorEffect="non-scaling-stroke" />
-          ))}
+        <HeroRings />
+        <HeroWash />
+
+        {/* Rama de sietecueros en línea, detrás de la figura. */}
+        <div className="hero-branch" data-depth="10">
+          <Branch />
+        </div>
+
+        {/* Segundo aro, fino y punteado. */}
+        <svg className="hero-dotring" viewBox="0 0 600 600" aria-hidden="true">
+          <circle cx="300" cy="300" r="292" />
         </svg>
 
         {/* Aro abierto: el hueco, abajo a la izquierda, es el sitio del sello. */}
@@ -50,6 +56,8 @@ export function Hero() {
           </div>
           <figcaption>Imagen generada con IA</figcaption>
         </figure>
+
+        <Petals list={heroPetals} className="petal hero-petal" />
 
         <div className="seal" role="img" aria-label={site.practiceFull}>
           <svg className="seal-text" viewBox="0 0 120 120" aria-hidden="true">
