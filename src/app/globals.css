@@ -208,14 +208,14 @@ p {
   color: var(--accent);
 }
 
-/* 1. Hero */
+/* 1. Hero: pocas cosas y mucho aire. Tres líneas fluidas pasan por detrás de la figura. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
   display: grid;
-  gap: 2.5rem;
-  padding: 1.5rem var(--gutter) 2rem;
+  gap: 3rem;
+  padding: 1.5rem var(--gutter) 3.5rem;
 }
 
 .hero-copy {
@@ -244,14 +244,14 @@ p {
 }
 
 .hero-sub {
-  max-width: 30rem;
+  max-width: 28rem;
   margin-top: 1.75rem;
   font-size: 1.15rem;
   color: var(--ink-soft);
 }
 
 .hero-actions {
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
 }
 
 .hero-actions .button {
@@ -263,7 +263,40 @@ p {
   height: 1.25rem;
 }
 
-/* La figura y el aro se miden contra este contenedor. */
+/* Tres líneas: dos ciruela y una salvia. Las mueve HeroFlow.tsx. */
+.hero-flow {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 64%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.flow-plum {
+  stroke: var(--accent);
+  stroke-width: 1.5px;
+  stroke-opacity: 0.8;
+}
+
+.flow-sage {
+  stroke: var(--sage);
+  stroke-width: 1.4px;
+  stroke-opacity: 0.85;
+}
+
+.flow-soft {
+  stroke: var(--accent);
+  stroke-width: 1px;
+  stroke-opacity: 0.45;
+}
+
+/* La figura se mide contra este contenedor. */
 .hero-art {
   position: relative;
   container-type: size;
@@ -271,86 +304,6 @@ p {
   max-width: 30rem;
   aspect-ratio: 5 / 6;
   margin-inline: auto;
-}
-
-.hero-lines {
-  position: absolute;
-  z-index: -2;
-  top: calc(55% - 700px);
-  left: calc(50% - 700px);
-  width: 1400px;
-  height: 1400px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1px;
-  stroke-opacity: 0.12;
-  pointer-events: none;
-  mask-image: radial-gradient(circle, #000 14%, transparent 62%);
-}
-
-/* Acuarela en arco, ciruela y salvia, detrás de la figura. */
-.hero-wash {
-  position: absolute;
-  z-index: -1;
-  inset: -3% -9% 0;
-  width: 118%;
-  height: 103%;
-  pointer-events: none;
-}
-
-.hero-branch {
-  position: absolute;
-  z-index: -1;
-  top: 3%;
-  right: -14%;
-  width: 70%;
-  color: var(--accent);
-  opacity: 0.8;
-  pointer-events: none;
-}
-
-.hero-branch svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  rotate: 8deg;
-}
-
-.hero-dotring {
-  position: absolute;
-  bottom: 3cqh;
-  left: 50%;
-  width: min(98cqw, 84cqh);
-  height: auto;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  overflow: visible;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 9;
-  stroke-opacity: 0.7;
-  pointer-events: none;
-}
-
-.hero-petal {
-  z-index: 0;
-}
-
-.hero-ring {
-  position: absolute;
-  bottom: 3cqh;
-  left: 50%;
-  width: min(98cqw, 84cqh);
-  height: auto;
-  aspect-ratio: 1;
-  translate: -50% 0;
-  overflow: visible;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 3.5;
-  stroke-linecap: round;
 }
 
 .hero-person,
@@ -375,40 +328,12 @@ p {
   font-size: 0.75rem;
 }
 
-/* Sello propio: el texto gira despacio y la flor se queda quieta. */
-.seal {
-  position: absolute;
-  bottom: 2cqh;
-  left: -12cqw;
-  width: clamp(5.75rem, 24cqw, 8.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--accent);
-}
-
-.seal-text {
-  width: 100%;
-  height: 100%;
-  fill: var(--ink);
-  font: 600 10.5px var(--sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.seal-flower {
-  position: absolute;
-  inset: 0;
-  width: 34%;
-  height: 34%;
-  margin: auto;
-}
-
 .portrait-image img {
   object-fit: cover;
 }
 
-/* Entrada completa en menos de 1,2 s. Titular y botón nunca parten de invisibles. */
+/* Entrada completa en menos de 1,2 s. Titular y botón nunca parten de invisibles.
+   Las líneas tardan un poco más en dibujarse, pero no esconden nada. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -418,17 +343,18 @@ p {
     animation-delay: 0.1s;
   }
 
-  .hero-ring path {
-    stroke-dasharray: 1;
-    animation: draw 1.15s cubic-bezier(0.6, 0, 0.2, 1) both;
+  .hero-flow path {
+    stroke-dasharray: 1 2;
+    animation: draw 2.6s cubic-bezier(0.5, 0, 0.2, 1) both;
   }
 
-  .hero-dotring {
-    animation: spin 160s linear infinite;
+  .hero-flow path:nth-child(2) {
+    animation-delay: 0.25s;
   }
 
-  .seal-text {
-    animation: spin 40s linear infinite;
+  .hero-flow path:nth-child(3) {
+    animation-delay: 0.5s;
+    animation-duration: 3s;
   }
 }
 
@@ -441,12 +367,6 @@ p {
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
-  }
-}
-
-@keyframes spin {
-  to {
-    rotate: 1turn;
   }
 }
 
@@ -471,7 +391,7 @@ p {
   color: var(--ink-soft);
 }
 
-/* 2. Empatía, como poema: una columna centrada sobre un collage propio. */
+/* 2. Preámbulo: cuatro frases sobre un collage corto. No es una sección con título. */
 .poem {
   position: relative;
   overflow-x: clip;
@@ -479,16 +399,16 @@ p {
 
 .poem-stage {
   /* hh: alto de cada mano; tip: dónde terminan sus dedos, medido desde el borde. */
-  --hh: clamp(15rem, 30svh, 25rem);
-  --tip: clamp(7.25rem, 22svh, 13.5rem);
+  --hh: clamp(10rem, 24svh, 16rem);
+  --tip: clamp(5rem, 15svh, 8.5rem);
   position: relative;
   isolation: isolate;
   display: grid;
   align-content: center;
   justify-items: center;
   min-height: 100svh;
-  margin-top: calc(var(--space) / 3);
-  padding: calc(var(--tip) + 1.25rem) var(--gutter);
+  margin-top: 1rem;
+  padding: calc(var(--tip) + 1rem) var(--gutter);
   overflow: clip;
 }
 
@@ -539,10 +459,6 @@ p {
   filter: drop-shadow(0 10px 22px rgb(46 33 39 / 0.2));
 }
 
-.lights circle {
-  fill: #fff3dc;
-}
-
 .poem-hand .layer-i svg {
   position: absolute;
   left: calc(50% - var(--hh) * 0.27);
@@ -588,92 +504,55 @@ p {
   filter: drop-shadow(0 3px 4px rgb(46 33 39 / 0.25));
 }
 
-.poem-text {
+/* Las frases: grandes, en tinta sobre papel avena (más de 7:1). */
+.poem-verses {
   position: relative;
-  width: min(100%, 44rem, 62vw);
-  text-align: center;
+  display: grid;
+  gap: clamp(2rem, 9svh, 4.5rem);
+  width: min(100%, 46rem, 62vw);
   text-shadow:
     0 0 0.5em #f2e7d9,
     0 0 1.1em #f2e7d9;
 }
 
-.poem-text .eyebrow {
-  margin-bottom: 1rem;
-}
-
-/* Cada palabra va de gris oscuro (legible) a tinta. Sin JS, todas en tinta. */
-.poem [data-word] {
-  color: color-mix(in srgb, var(--to, var(--ink)) calc(var(--lit, 1) * 100%), var(--ink-soft));
-}
-
-.pain-lead {
-  font-size: clamp(1.9rem, min(3.4vw, 5.1svh), 3.3rem);
-  line-height: 1.14;
-}
-
-.poem li {
-  margin-top: 0.7rem;
-  font: italic 400 clamp(1.3rem, min(2.1vw, 3.5svh), 1.95rem) / 1.32 var(--serif);
-}
-
-.poem ul {
-  margin-top: 1.2rem;
-}
-
-.pain-close {
-  --to: var(--accent);
-  margin-top: 1.3rem;
-  font: 400 clamp(1.4rem, min(2.4vw, 3.8svh), 2.1rem) / 1.28 var(--serif);
-}
-
-/* Letras sueltas que forman la pluma (las crea Journey.tsx). */
-.poem-letters {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.poem-letter {
-  position: absolute;
-  white-space: pre;
+.verse {
+  font: 400 clamp(2rem, 4.4vw, 4.2rem) / 1.08 var(--serif);
+  letter-spacing: -0.018em;
   color: var(--ink);
-  transform-origin: 50% 50%;
-  will-change: transform;
 }
 
-.poem-letter[data-accent] {
-  color: var(--accent);
+.verse:nth-child(odd) {
+  justify-self: start;
 }
 
-/* Escena fija (escritorio con mouse). */
-.poem[data-scene] .poem-stage {
-  height: 100svh;
-  min-height: 0;
-  margin-top: 0;
+.verse:nth-child(even) {
+  justify-self: end;
+  text-align: right;
 }
 
-.poem[data-scene] .feather-inline {
-  display: none;
+.verse[data-last] {
+  justify-self: center;
+  text-align: center;
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+  color: var(--accent-deep);
 }
 
-/* La pluma sola: adorno quieto en celular y con movimiento reducido. */
-.feather-inline {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  height: 13rem;
-  margin-block: -1rem -2.5rem;
+/* Cada línea sale de su máscara: .vl recorta y .vl-i sube (lo mueve Journey.tsx). */
+.vl {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.14em 0.16em 0;
+  margin-right: -0.14em;
 }
 
-.feather-inline svg {
-  width: auto;
-  height: 100%;
-  rotate: 14deg;
-  transform-origin: 50% 100%;
-  filter: drop-shadow(2px 5px 6px rgb(46 33 39 / 0.18));
+.vl-i {
+  display: inline-block;
+}
+
+.feather-origin {
+  display: inline-block;
+  width: 0;
+  height: 1em;
 }
 
 /* La pluma que baja con el scroll: la mueve Journey.tsx. */
@@ -699,15 +578,6 @@ p {
   .petal i {
     animation: float var(--time) ease-in-out var(--delay) infinite;
   }
-
-  .lights {
-    animation: twinkle 6s ease-in-out infinite;
-  }
-
-  .lights + .lights {
-    animation-duration: 8s;
-    animation-delay: -3s;
-  }
 }
 
 @keyframes float {
@@ -720,16 +590,6 @@ p {
   }
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
 @media (max-width: 900px) {
   .art-wide {
     display: none;
@@ -739,17 +599,19 @@ p {
     display: block;
   }
 
-  .poem-stage {
-    --hh: clamp(11rem, 25svh, 17rem);
-    --tip: clamp(5.5rem, 14svh, 8rem);
+  .poem-verses {
+    width: 100%;
   }
 
-  .poem-art [data-extra],
-  .hero-art [data-extra] {
-    display: none;
+  .verse {
+    font-size: clamp(1.8rem, 7.8vw, 2.7rem);
   }
 
-  /* Los pétalos van a los bordes: nunca detrás de una línea del poema. */
+  .verse[data-last] {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+
+  /* Los pétalos van a los bordes: nunca detrás de una frase. */
   .poem-art .petal:nth-of-type(1) {
     top: 31% !important;
     left: 0.5% !important;
@@ -765,10 +627,6 @@ p {
     left: 91% !important;
   }
 
-  .poem-hand .layer-i svg {
-    left: calc(50% - var(--hh) * 0.27);
-  }
-
   .poem-hand-top .layer-i svg {
     margin-left: 14vw;
   }
@@ -776,34 +634,36 @@ p {
   .poem-hand-bottom .layer-i svg {
     margin-left: -18vw;
   }
-
-  .poem li {
-    font-size: clamp(1.3rem, 5.8vw, 1.65rem);
-  }
-
-  .pain-lead {
-    font-size: clamp(1.95rem, 8.2vw, 2.5rem);
-  }
-
-  .pain-close {
-    font-size: clamp(1.4rem, 6.2vw, 1.8rem);
-  }
 }
 
-/* Lo que pasa por dentro. Por defecto: todo visible y estático, en vertical. */
+/* Lo que pasa por dentro: un cerebro, tres selectores y un texto corto. */
+.inside {
+  padding-top: clamp(1rem, 3vw, 2.5rem);
+}
+
 .inside-stage {
   display: grid;
-  gap: 3rem;
+  grid-template-areas:
+    "title"
+    "art"
+    "tabs"
+    "text"
+    "note";
+  justify-items: center;
+  gap: 1.1rem;
+  text-align: center;
 }
 
 .inside h2 {
+  grid-area: title;
   max-width: 14em;
+  font-size: clamp(2rem, 8vw, 3rem);
 }
 
 .inside-art {
+  grid-area: art;
   width: 100%;
-  max-width: 44rem;
-  margin-inline: auto;
+  max-width: 28rem;
 }
 
 .brain {
@@ -813,59 +673,209 @@ p {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
+  overflow: visible;
+}
+
+.brain-lines {
+  pointer-events: none;
 }
 
 .brain-lines path {
   stroke: var(--sage);
-  stroke-width: 2.4;
+  stroke-width: 2.6;
 }
 
-.brain-shape {
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 3;
+/* Zonas: color debajo del dibujo. Se apagan mientras la pluma dibuja. */
+.brain-zones {
+  transition: opacity 0.9s ease;
 }
 
-.brain-shape[data-deep] {
-  stroke-dasharray: 6 6;
-}
-
-.brain-main .brain-shape {
+.brain[data-drawing] .brain-zones {
   opacity: 0;
 }
 
-/* En los dibujos pequeños la parte se rellena más para que se vea. */
-.brain-mini .brain-shape {
+.zone {
+  cursor: pointer;
+}
+
+.zone-glow {
   fill: var(--accent);
-  fill-opacity: 0.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
 }
 
-.brain-dots circle {
+.zone-fill {
   fill: var(--accent);
+  fill-opacity: 0;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-opacity: 0;
+  pointer-events: all;
+  transition:
+    fill-opacity 0.5s ease,
+    stroke-opacity 0.5s ease;
 }
 
-.inside-parts {
+.zone[data-deep] .zone-fill {
+  stroke-dasharray: 6 6;
+}
+
+.zone-trace {
+  stroke: var(--accent);
+  stroke-width: 3.6;
+  stroke-dasharray: 0.16 0.84;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.zone[data-active] .zone-glow {
+  opacity: 0.85;
+}
+
+.zone[data-active] .zone-fill {
+  fill-opacity: 0.26;
+  stroke-opacity: 0.85;
+}
+
+.zone[data-active] .zone-trace {
+  opacity: 1;
+}
+
+/* La zona grande es más suave: el brillo se reparte en mucha superficie. */
+.zone[data-zone="prefrontal"][data-active] .zone-glow {
+  opacity: 0.4;
+}
+
+.zone[data-zone="prefrontal"][data-active] .zone-fill {
+  fill-opacity: 0.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zone[data-active] .zone-trace {
+    animation: trace 3.4s linear infinite;
+  }
+
+  .zone[data-active] .zone-glow {
+    animation: breathe 4.8s ease-in-out infinite;
+  }
+}
+
+/* Con movimiento reducido el contorno queda entero y quieto. */
+@media (prefers-reduced-motion: reduce) {
+  .zone[data-active] .zone-trace {
+    stroke-dasharray: none;
+    stroke-width: 2;
+  }
+}
+
+@keyframes trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Selectores */
+.parts-tabs {
+  grid-area: tabs;
   display: grid;
-  gap: 3.5rem;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
-.inside-parts li {
+.part-tab {
+  position: relative;
+  overflow: hidden;
+  min-height: 3rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.95rem / 1.15 var(--sans);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.part-tab:hover {
+  border-color: var(--accent);
+}
+
+.part-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* Barra fina que se llena mientras la selección avanza sola. */
+.tab-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--paper);
+  opacity: 0.75;
+  transform-origin: left;
+  animation: fill 5.2s linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Texto: los tres ocupan el mismo sitio, así la altura no salta. */
+.parts-text {
+  grid-area: text;
   display: grid;
-  gap: 0.6rem;
-  align-content: start;
+  width: 100%;
 }
 
-.brain-mini {
-  max-width: 24rem;
-  margin-bottom: 0.75rem;
+.part-text {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s 0.4s;
 }
 
-.inside-parts p {
-  max-width: 22rem;
+.part-text[data-active] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.part-text h3 {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.part-text p {
+  max-width: 26rem;
+  margin: 0.35rem auto 0;
   color: var(--ink-soft);
 }
 
 .inside-note {
+  grid-area: note;
   max-width: 28rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
@@ -873,72 +883,12 @@ p {
   color: var(--ink-soft);
 }
 
-/* Escena fija de escritorio: la activa el JS. */
-.inside[data-scene] {
-  margin-top: calc(var(--space) / 2);
-  padding-top: 0;
-}
-
-.inside[data-scene] .inside-stage {
-  grid-template-columns: 0.8fr 1.2fr;
-  grid-template-areas:
-    "title art"
-    "parts art"
-    "note art";
-  grid-template-rows: auto 10rem auto;
-  align-content: center;
-  gap: 2rem 4vw;
-  height: 100svh;
-  background: var(--paper);
-}
-
-.inside[data-scene] h2 {
-  grid-area: title;
-  font-size: clamp(2.4rem, 4vw, 4rem);
-}
-
-.inside[data-scene] .inside-art {
-  grid-area: art;
-  align-self: center;
-  max-width: none;
-}
-
-.inside[data-scene] .brain-main {
-  max-height: calc(100svh - 4rem);
-}
-
-.inside[data-scene] .brain-lines path {
-  stroke-width: 1.6;
-}
-
-.inside[data-scene] .brain-shape {
-  stroke-width: 1.8;
-}
-
-.inside[data-scene] .inside-parts {
-  grid-area: parts;
-  grid-template-columns: 1fr;
-  align-content: start;
-}
-
-.inside[data-scene] .inside-parts li {
-  grid-area: 1 / 1;
-}
-
-.inside[data-scene] .brain-mini {
-  display: none;
-}
-
-.inside[data-scene] .inside-note {
-  grid-area: note;
-}
-
-/* Tramo de la línea cuando no hay escena fija. */
+/* Tramo de la línea hasta "Cómo ayudo". */
 .inside-tail {
   display: block;
   width: calc(50% + var(--gutter) / 2);
   height: 8rem;
-  margin: 3rem 0 0 calc(var(--gutter) / -2);
+  margin: 2.5rem 0 0 calc(var(--gutter) / -2);
   fill: none;
   stroke: var(--accent);
   stroke-width: 2px;
@@ -948,25 +898,58 @@ p {
   display: none;
 }
 
-.inside[data-scene] .inside-tail {
-  display: none;
+@media (max-width: 400px) {
+  .part-tab {
+    padding-inline: 0.5rem;
+    font-size: 0.86rem;
+  }
+
+  .parts-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.brain-main {
-  overflow: visible;
-}
+@media (min-width: 1024px) {
+  .inside-stage {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "title art"
+      "text tabs"
+      "note tabs";
+    align-items: start;
+    justify-items: start;
+    column-gap: 5vw;
+    row-gap: 1.5rem;
+    text-align: left;
+  }
 
-.brain-exit {
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-dasharray: 1 2;
-  opacity: 0;
-}
+  .inside h2 {
+    align-self: center;
+    max-width: 10em;
+    font-size: clamp(2.4rem, 3.6vw, 3.6rem);
+  }
 
-.brain-dots circle.bubble {
-  fill: var(--paper);
-  stroke: var(--accent);
-  stroke-width: 1.5;
+  .inside-art {
+    justify-self: center;
+    max-width: none;
+  }
+
+  .brain-main {
+    max-height: 48svh;
+  }
+
+  .brain-lines path {
+    stroke-width: 2;
+  }
+
+  .parts-tabs {
+    justify-self: center;
+    width: auto;
+  }
+
+  .part-text p {
+    margin-inline: 0;
+  }
 }
 
 /* 3. Servicios y método */
@@ -2063,6 +2046,13 @@ fieldset {
     margin-left: 0;
   }
 
+  /* El hero en escritorio: las líneas ocupan todo el ancho y se aquietan detrás del texto. */
+  .hero-flow {
+    top: 0;
+    height: 100%;
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3) 0, rgb(0 0 0 / 0.3) 30%, #000 56%);
+  }
+
   /* Las fotos ocupan los costados; el texto, el centro. */
   .curtain {
     display: flex;
@@ -2156,15 +2146,6 @@ fieldset {
     aspect-ratio: auto;
     height: min(calc(100svh - 8rem), 46rem);
     min-height: 31rem;
-  }
-
-  .seal {
-    left: -23cqw;
-  }
-
-  .inside-parts {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
   }
 
   .services-top {

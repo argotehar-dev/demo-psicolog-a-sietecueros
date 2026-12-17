@@ -1,5 +1,5 @@
 // Esquema lateral y simplificado del cerebro, con la frente a la izquierda.
-// La amígdala y el hipocampo están en profundidad: por eso van con línea punteada.
+// La amígdala y el hipocampo están en profundidad: por eso su contorno va punteado.
 
 export type PartId = "amigdala" | "hipocampo" | "prefrontal";
 
@@ -41,40 +41,52 @@ const shapes: Record<PartId, string> = {
     "M262 82C236 82 194 90 178 118C140 122 108 152 106 184C80 200 64 236 72 268C64 292 74 320 96 334C108 352 128 360 150 368C178 380 204 366 236 374C252 340 264 300 258 262C252 222 282 190 274 150C268 122 276 100 262 82Z",
 };
 
-const labels: Record<PartId, string> = {
-  amigdala: "Ubicación aproximada de la amígdala: en la profundidad del lóbulo temporal.",
-  hipocampo: "Ubicación aproximada del hipocampo: en la profundidad del lóbulo temporal, detrás de la amígdala.",
-  prefrontal: "Ubicación aproximada de la corteza prefrontal: la parte delantera del lóbulo frontal.",
+// Se pintan de la más grande a la más pequeña: la pequeña queda encima y recibe el cursor.
+const stack: PartId[] = ["prefrontal", "hipocampo", "amigdala"];
+
+type BrainProps = {
+  active: PartId;
+  onPick: (id: PartId, how: "hover" | "tap") => void;
 };
 
-// Sin `part` es el dibujo principal: lleva las tres formas ocultas y la capa de puntos.
-export function Brain({ part }: { part?: PartId }) {
-  const ids = part ? [part] : (Object.keys(shapes) as PartId[]);
-
+export function Brain({ active, onPick }: BrainProps) {
   return (
     <svg
-      className={part ? "brain brain-mini" : "brain brain-main"}
+      className="brain brain-main"
       viewBox="50 32 710 590"
       role="img"
-      aria-label={part ? labels[part] : "Dibujo lateral y simplificado del cerebro, con la frente a la izquierda."}
+      aria-label="Dibujo lateral y simplificado del cerebro, con la frente a la izquierda."
     >
-      {ids.map((id) => (
-        <path
-          key={id}
-          className="brain-shape"
-          data-shape={id}
-          data-deep={id !== "prefrontal" || undefined}
-          d={shapes[id]}
-        />
-      ))}
+      <defs>
+        <filter id="zone-blur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
+
+      {/* Las zonas van debajo de las líneas: se ilumina el color, no se tapa el dibujo. */}
+      <g className="brain-zones">
+        {stack.map((id) => (
+          <g
+            key={id}
+            className="zone"
+            data-zone={id}
+            data-deep={id !== "prefrontal" || undefined}
+            data-active={active === id || undefined}
+            onPointerEnter={(event) => event.pointerType === "mouse" && onPick(id, "hover")}
+            onClick={() => onPick(id, "tap")}
+          >
+            <path className="zone-glow" d={shapes[id]} filter="url(#zone-blur)" />
+            <path className="zone-fill" d={shapes[id]} />
+            <path className="zone-trace" d={shapes[id]} pathLength={1} />
+          </g>
+        ))}
+      </g>
+
       <g className="brain-lines">
         {lines.map((d) => (
           <path key={d} d={d} pathLength={1} />
         ))}
       </g>
-      {/* La línea en la que se desarma el cerebro. La escena de escritorio le da forma. */}
-      {!part && <path className="brain-exit" pathLength={1} aria-hidden="true" />}
-      {!part && <g className="brain-dots" aria-hidden="true" />}
     </svg>
   );
 }

@@ -1,45 +1,40 @@
-import { pain } from "@/data/site";
+import { poem } from "@/data/site";
 import { PoemCollage } from "./collage/Collage";
-import { FeatherArt } from "./collage/Feather";
 
-function Words({ text }: { text: string }) {
-  return text.split(" ").map((word, i) => (
-    <span key={i}>
-      <span data-word>{word}</span>{" "}
-    </span>
-  ));
-}
-
-// Empatía como poema: una columna centrada, con el collage detrás. Sin JS o con
-// movimiento reducido todo se ve en su estado final. En escritorio, Journey.tsx
-// fija la escena, ilumina las palabras y las convierte en una pluma.
+// Preámbulo en cuatro frases sobre un collage corto. Cada línea sale de una máscara
+// con el scroll (Journey.tsx). Sin JS o con movimiento reducido todo se ve ya revelado.
+// La pluma sale del final de la última frase.
 export function Poem() {
   return (
-    <section className="poem" aria-labelledby="pain-title">
+    <section className="poem" aria-label="A veces se ve así">
       <div className="poem-stage">
         <PoemCollage />
-        <div className="poem-text" data-words>
-          <p className="eyebrow">
-            <Words text="A veces se ve así" />
-          </p>
-          <h2 id="pain-title" className="pain-lead">
-            <Words text={pain.lead} />
-          </h2>
-          <ul>
-            {pain.lines.map((line) => (
-              <li key={line}>
-                <Words text={line} />
-              </li>
-            ))}
-          </ul>
-          <p className="pain-close" data-accent>
-            <Words text={pain.close} />
-          </p>
+        <div className="poem-verses">
+          {poem.map((verse, i) => {
+            const last = i === poem.length - 1;
+            return (
+              <p key={verse.head} className="verse" data-verse data-last={last || undefined}>
+                <span className="vl">
+                  <span className="vl-i">
+                    {verse.head}
+                    {last && <span className="feather-origin" data-feather-origin aria-hidden="true" />}
+                  </span>
+                </span>
+                {"tail" in verse && (
+                  <>
+                    {" "}
+                    <span className="vl">
+                      <span className="vl-i">
+                        <em>{verse.tail}</em>
+                        {verse.stop}
+                      </span>
+                    </span>
+                  </>
+                )}
+              </p>
+            );
+          })}
         </div>
-      </div>
-      {/* Celular y movimiento reducido: la pluma queda como adorno que baja un poco. */}
-      <div className="feather-inline" aria-hidden="true">
-        <FeatherArt />
       </div>
     </section>
   );

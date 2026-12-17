@@ -15,7 +15,6 @@ export const site = {
 export const hero = {
   cta: "Pedir una primera cita",
   message: "Hola, quisiera pedir una primera cita.",
-  seal: "Consulta Sietecueros · psicología clínica ·",
 };
 
 // La misma persona (ficticia, generada con IA) en el hero y en "La profesional".
@@ -40,15 +39,13 @@ export const nav = [
   { href: "#preguntas", label: "Preguntas" },
 ];
 
-export const pain = {
-  lead: "Quizá sigues cumpliendo con todo, y por dentro estás en otra parte.",
-  lines: [
-    "Duermes y aun así amaneces sin descanso.",
-    "Le das vueltas a la misma conversación una y otra vez.",
-    "Algo cambió, un duelo, una mudanza, una ruptura, y todavía no sabes dónde ponerlo.",
-  ],
-  close: "No hace falta tener las palabras exactas para empezar.",
-};
+// Preámbulo en cuatro frases. `tail` va en cursiva y color de acento; `stop` es el punto final.
+export const poem = [
+  { head: "Cumples con todo,", tail: "pero no estás", stop: "." },
+  { head: "Duermes,", tail: "y no descansas", stop: "." },
+  { head: "La misma conversación,", tail: "otra vez", stop: "." },
+  { head: "Algo cambió." },
+] as const;
 
 // "Lo que pasa por dentro". Fuentes de ubicación y funciones: docs/verificaciones.md.
 export const inside = {
