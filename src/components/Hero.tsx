@@ -1,0 +1,68 @@
+import Image from "next/image";
+import { hero, professionalPhoto, site } from "@/data/site";
+import { Flower } from "./Chrome";
+import { HeroCta } from "./HeroCta";
+
+// Radios de las líneas concéntricas del fondo.
+const lines = Array.from({ length: 20 }, (_, i) => 90 + i * 58);
+
+export function Hero() {
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="demo-mark">
+          <strong>{site.demoMark}.</strong> {site.demoDetail}
+        </p>
+        <h1 id="hero-title">
+          <span className="rise">Un lugar para </span>
+          <span className="rise">
+            hablar <em>con calma.</em>
+          </span>
+        </h1>
+        <p className="hero-sub rise">
+          Psicología clínica para personas adultas, en {site.city} y en línea, con {site.professional}.
+        </p>
+        <HeroCta />
+      </div>
+
+      <div className="hero-art">
+        {/* data-depth: cuánto se mueve cada capa con el cursor (ver Motion.tsx). */}
+        <svg className="hero-lines" viewBox="0 0 2400 2400" aria-hidden="true" data-depth="-22">
+          {lines.map((r) => (
+            <circle key={r} cx="1200" cy="1200" r={r} vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+
+        {/* Aro abierto: el hueco, abajo a la izquierda, es el sitio del sello. */}
+        <svg className="hero-ring" viewBox="0 0 600 600" aria-hidden="true">
+          <path d="M 43.2 383.4 A 270 270 0 1 1 221.1 558.2" pathLength="1" />
+        </svg>
+
+        <figure className="hero-person">
+          <div className="hero-cutout" data-depth="14">
+            <Image
+              src={professionalPhoto.cutout}
+              alt={professionalPhoto.alt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 46vw, 100vw"
+            />
+          </div>
+          <figcaption>Imagen generada con IA</figcaption>
+        </figure>
+
+        <div className="seal" role="img" aria-label={site.practiceFull}>
+          <svg className="seal-text" viewBox="0 0 120 120" aria-hidden="true">
+            <path id="seal-path" d="M 60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0" fill="none" />
+            <text>
+              <textPath href="#seal-path" textLength="278" lengthAdjust="spacing">
+                {hero.seal}
+              </textPath>
+            </text>
+          </svg>
+          <Flower className="seal-flower" />
+        </div>
+      </div>
+    </section>
+  );
+}
