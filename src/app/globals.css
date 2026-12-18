@@ -1619,6 +1619,41 @@ p {
   }
 }
 
+/* Celular: el proceso más compacto (conserva dibujos, nodos y la rama vertical). */
+@media (max-width: 759px) {
+  .process:not([data-scene]) .process-head {
+    margin-bottom: 2rem;
+  }
+
+  .process:not([data-scene]) .steps {
+    gap: 2.25rem;
+  }
+
+  .process:not([data-scene]) .step {
+    gap: 0.75rem;
+  }
+
+  .process:not([data-scene]) .step-number {
+    display: inline-block;
+    margin-right: 0.6rem;
+    font-size: 3rem;
+  }
+
+  .process:not([data-scene]) .step-time {
+    display: inline-block;
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+
+  .process:not([data-scene]) .step h3 {
+    margin-block: 0.15rem 0.4rem;
+  }
+
+  .process:not([data-scene]) .step-art {
+    width: min(100%, 9rem);
+  }
+}
+
 /* 5. Profesional */
 .about {
   display: grid;
@@ -1980,6 +2015,70 @@ fieldset {
   gap: 0.5rem;
   font-size: 0.9rem;
   color: #d9cdd2;
+}
+
+/* Barra fija inferior de celular. Solo se ve entre el hero y la agenda.
+   Es una franja sólida (no un botón flotante), así el texto nunca queda a medias
+   detrás de él, y scroll-padding evita que un control enfocado quede debajo. */
+.mobile-cta {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0.6rem var(--gutter) calc(env(safe-area-inset-bottom, 0px) + 0.6rem);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 100%;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease,
+    visibility 0s 0.3s;
+}
+
+.mobile-cta[data-show] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.mobile-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 22rem);
+  min-height: 3rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font: 600 1rem var(--sans);
+  text-decoration: none;
+}
+
+html {
+  scroll-padding-bottom: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-cta {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-cta {
+    display: none;
+  }
+
+  html {
+    scroll-padding-bottom: 0;
+  }
 }
 
 /* Legal */

@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
 import { Inside } from "@/components/Inside";
+import { MobileCta } from "@/components/MobileCta";
 import { Motion } from "@/components/Motion";
 import { Phrases } from "@/components/Phrases";
 import { Process } from "@/components/Process";
@@ -107,6 +108,7 @@ export default function Home() {
         </section>
       </main>
       <Footer />
+      <MobileCta />
       <Journey />
       <Motion />
     </>
